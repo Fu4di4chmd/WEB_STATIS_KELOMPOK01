@@ -1,0 +1,1191 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Klasifikasi Kerapian Alas Kaki di Laboratorium Komputer &#8212; Laporan Proyek Klasifikasi - Kelompok 1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Klasifikasi_Kerapian_Alas_Kaki_KNN';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Klasifikasi Suara Knalpot Brong dan Standar" href="Klasifikasi_Suara_Knalpot_Revisi.html" />
+    <link rel="prev" title="Laporan Klasifikasi Tutupan Lahan Jawa Timur" href="laporan_klasifikasi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Laporan Proyek Klasifikasi - Kelompok 1</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Dokumentasi Proyek Klasifikasi - Kelompok 1
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="laporan_klasifikasi.html">Laporan Klasifikasi Tutupan Lahan Jawa Timur</a></li>
+
+
+
+
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Klasifikasi Kerapian Alas Kaki di Laboratorium Komputer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Klasifikasi_Suara_Knalpot_Revisi.html">Klasifikasi Suara Knalpot Brong dan Standar</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/Klasifikasi_Kerapian_Alas_Kaki_KNN.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Klasifikasi Kerapian Alas Kaki di Laboratorium Komputer</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#k-nearest-neighbor-knn-dengan-ekstraksi-24-fitur-citra">K-Nearest Neighbor (KNN) dengan Ekstraksi 24 Fitur Citra</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#business-understanding">1. Business Understanding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang">1.1 Latar belakang</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#permasalahan">1.2 Permasalahan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-dan-manfaat">1.3 Tujuan dan manfaat</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-understanding">2. Data Understanding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-karakteristik-fitur">2.1 Eksplorasi karakteristik fitur</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocessing-dan-ekstraksi-fitur">3. Preprocessing dan Ekstraksi Fitur</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pengolahan-awal-citra">3.1 Pengolahan awal citra</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-24-fitur">3.2 Ekstraksi 24 fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-fitur">3.3 Penjelasan fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pembersihan-dan-standardisasi">3.4 Pembersihan dan standardisasi</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modeling">4. Modeling</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesin-klasifikasi-k-nearest-neighbor-knn">4.1 Mesin klasifikasi: K-Nearest Neighbor (KNN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#konfigurasi-mesin">4.2 Konfigurasi mesin</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-kerja-knn">4.3 Cara kerja KNN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pelatihan-dan-pengujian">4.4 Pelatihan dan pengujian</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-pada-website">4.5 Implementasi pada website</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi">5. Evaluasi</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-skenario-ekstraksi-fitur">5.1 Perbandingan skenario ekstraksi fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confusion-matrix">5.2 Confusion matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pemilihan-k-pada-setiap-outer-fold">5.3 Pemilihan K pada setiap outer fold</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan">6. Kesimpulan</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sumber-data-dan-implementasi">Sumber data dan implementasi</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="klasifikasi-kerapian-alas-kaki-di-laboratorium-komputer">
+<h1>Klasifikasi Kerapian Alas Kaki di Laboratorium Komputer<a class="headerlink" href="#klasifikasi-kerapian-alas-kaki-di-laboratorium-komputer" title="Permalink to this heading">#</a></h1>
+<section id="k-nearest-neighbor-knn-dengan-ekstraksi-24-fitur-citra">
+<h2>K-Nearest Neighbor (KNN) dengan Ekstraksi 24 Fitur Citra<a class="headerlink" href="#k-nearest-neighbor-knn-dengan-ekstraksi-24-fitur-citra" title="Permalink to this heading">#</a></h2>
+<p>Proyek ini mengklasifikasikan kondisi penataan alas kaki di lingkungan LAB-CV UTM menjadi dua kelas, yaitu <strong>Rapi</strong> dan <strong>Berantakan</strong>. Citra diubah menjadi sekumpulan fitur numerik untuk diproses oleh KNN. Notebook ini menyajikan dokumentasi statis berdasarkan CSV, kode program, dan hasil evaluasi dari proyek.</p>
+</section>
+<section id="business-understanding">
+<h2>1. Business Understanding<a class="headerlink" href="#business-understanding" title="Permalink to this heading">#</a></h2>
+<section id="latar-belakang">
+<h3>1.1 Latar belakang<a class="headerlink" href="#latar-belakang" title="Permalink to this heading">#</a></h3>
+<p>Kerapian penempatan alas kaki di sekitar pintu laboratorium berhubungan dengan ketertiban dan kenyamanan pengguna. Pemeriksaan secara manual membutuhkan perhatian petugas atau pengguna laboratorium. Pengolahan citra dapat membantu melakukan pemeriksaan kondisi alas kaki secara otomatis berdasarkan foto area penempatan.</p>
+</section>
+<section id="permasalahan">
+<h3>1.2 Permasalahan<a class="headerlink" href="#permasalahan" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Bagaimana membedakan kondisi alas kaki rapi dan berantakan dari citra?</p></li>
+<li><p>Bagaimana mengubah citra menjadi fitur yang dapat digunakan oleh KNN?</p></li>
+<li><p>Bagaimana pengaruh penambahan fitur tekstur, warna/spasial dan orientasi tepi dibandingkan fitur RGB saja?</p></li>
+</ul>
+</section>
+<section id="tujuan-dan-manfaat">
+<h3>1.3 Tujuan dan manfaat<a class="headerlink" href="#tujuan-dan-manfaat" title="Permalink to this heading">#</a></h3>
+<p>Membangun sistem klasifikasi berbasis citra dengan satu algoritma KNN, mengukur kinerjanya dan menyediakan informasi kondisi area alas kaki. Sistem mendukung pengunggahan gambar dan pengambilan foto berbasis deteksi gerakan sehingga klasifikasi tidak harus dijalankan terus-menerus. Sistem tidak menghitung jumlah sepatu atau mendeteksi setiap sepatu secara individual.</p>
+<p>Kinerja diukur melalui accuracy, macro precision, macro recall, macro F1-score dan confusion matrix.</p>
+</section>
+</section>
+<section id="data-understanding">
+<h2>2. Data Understanding<a class="headerlink" href="#data-understanding" title="Permalink to this heading">#</a></h2>
+<p>Dataset bersumber dari <code class="docutils literal notranslate"><span class="pre">dataset_24_fitur_sepatu.csv</span></code> pada ZIP proyek. Setiap baris menyimpan satu sampel citra, 24 fitur numerik, tiga kolom identitas (<code class="docutils literal notranslate"><span class="pre">No</span></code>, <code class="docutils literal notranslate"><span class="pre">Folder_Path</span></code>, <code class="docutils literal notranslate"><span class="pre">Nama_Sampel</span></code>) serta satu label (<code class="docutils literal notranslate"><span class="pre">Label_Kelas</span></code>). Format citra yang didukung ekstraktor adalah JPG, JPEG, PNG, dan WEBP.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kelas</p></th>
+<th class="head text-right"><p>Jumlah citra</p></th>
+<th class="head text-right"><p>Persentase</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rapi</p></td>
+<td class="text-right"><p>101</p></td>
+<td class="text-right"><p>49,27%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Berantakan</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>50,73%</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td class="text-right"><p><strong>205</strong></p></td>
+<td class="text-right"><p><strong>100%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Kedua kelas relatif seimbang. Pemeriksaan CSV menunjukkan 205 baris, 28 kolom, tidak ada nilai kosong dan tidak ditemukan vektor 24 fitur yang identik. Kolom identitas tidak dimasukkan ke model. Folder foto asli tidak terdapat dalam ZIP, sehingga kualitas visual, kemiripan foto dan duplikasi pada tingkat berkas tidak dapat diperiksa langsung.</p>
+<p><strong>Catatan sumber:</strong> README masih mencantumkan 146 citra awal dan 145 citra setelah penghapusan duplikat. Angka tersebut merupakan keterangan lama yang tidak sesuai dengan CSV dan JSON terbaru; analisis ini menggunakan 205 sampel.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+<span class="o">%</span><span class="k">matplotlib</span> inline
+
+<span class="n">kelas</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Rapi'</span><span class="p">,</span> <span class="s1">'Berantakan'</span><span class="p">]</span>
+<span class="n">jumlah</span> <span class="o">=</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">104</span><span class="p">]</span>
+<span class="n">distribusi</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Kelas'</span><span class="p">:</span> <span class="n">kelas</span><span class="p">,</span> <span class="s1">'Jumlah'</span><span class="p">:</span> <span class="n">jumlah</span><span class="p">})</span>
+<span class="n">distribusi</span><span class="p">[</span><span class="s1">'Persentase (%)'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">distribusi</span><span class="p">[</span><span class="s1">'Jumlah'</span><span class="p">]</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">jumlah</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">distribusi</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">kelas</span><span class="p">,</span> <span class="n">jumlah</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">125</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Jumlah citra'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Distribusi dataset (205 citra)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Kelas</th>
+      <th>Jumlah</th>
+      <th>Persentase (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Rapi</td>
+      <td>101</td>
+      <td>49.27</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Berantakan</td>
+      <td>104</td>
+      <td>50.73</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/d4c25a90e4c56d99103ecf93d72c528291f52515cd7b7c0fb5e09debb0f131a6.png" src="_images/d4c25a90e4c56d99103ecf93d72c528291f52515cd7b7c0fb5e09debb0f131a6.png" />
+</div>
+</div>
+<section id="eksplorasi-karakteristik-fitur">
+<h3>2.1 Eksplorasi karakteristik fitur<a class="headerlink" href="#eksplorasi-karakteristik-fitur" title="Permalink to this heading">#</a></h3>
+<p>Nilai rata-rata fitur RGB dan GLCM berikut dihitung dari CSV terbaru untuk setiap kelas. RGB mendeskripsikan intensitas warna, sedangkan GLCM mendeskripsikan hubungan intensitas piksel bertetangga. Statistik ini bersifat deskriptif dan bukan hasil klasifikasi.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Rata-rata per kelas dihitung dari CSV proyek; disimpan agar notebook mandiri.</span>
+<span class="n">rata_fitur</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Mean_R'</span><span class="p">:</span> <span class="p">[</span><span class="mf">127.8158</span><span class="p">,</span> <span class="mf">141.8693</span><span class="p">],</span> <span class="s1">'Mean_G'</span><span class="p">:</span> <span class="p">[</span><span class="mf">120.5411</span><span class="p">,</span> <span class="mf">128.3847</span><span class="p">],</span> <span class="s1">'Mean_B'</span><span class="p">:</span> <span class="p">[</span><span class="mf">114.1199</span><span class="p">,</span> <span class="mf">116.7275</span><span class="p">],</span> <span class="s1">'GLCM_Contrast'</span><span class="p">:</span> <span class="p">[</span><span class="mf">5.3112</span><span class="p">,</span> <span class="mf">5.9839</span><span class="p">],</span> <span class="s1">'GLCM_Energy'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0413</span><span class="p">,</span> <span class="mf">0.0379</span><span class="p">],</span> <span class="s1">'GLCM_Correlation'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.7952</span><span class="p">,</span> <span class="mf">0.7687</span><span class="p">],</span> <span class="s1">'GLCM_Entropy'</span><span class="p">:</span> <span class="p">[</span><span class="mf">6.0021</span><span class="p">,</span> <span class="mf">6.0778</span><span class="p">],</span> <span class="s1">'GLCM_Homogeneity'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.6678</span><span class="p">,</span> <span class="mf">0.6616</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">kelas</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">rata_fitur</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">rata_fitur</span><span class="p">[[</span><span class="s1">'Mean_R'</span><span class="p">,</span><span class="s1">'Mean_G'</span><span class="p">,</span><span class="s1">'Mean_B'</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="n">rot</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Rata-rata intensitas RGB per kelas'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Intensitas piksel'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Mean_R</th>
+      <th>Mean_G</th>
+      <th>Mean_B</th>
+      <th>GLCM_Contrast</th>
+      <th>GLCM_Energy</th>
+      <th>GLCM_Correlation</th>
+      <th>GLCM_Entropy</th>
+      <th>GLCM_Homogeneity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Rapi</th>
+      <td>127.8158</td>
+      <td>120.5411</td>
+      <td>114.1199</td>
+      <td>5.3112</td>
+      <td>0.0413</td>
+      <td>0.7952</td>
+      <td>6.0021</td>
+      <td>0.6678</td>
+    </tr>
+    <tr>
+      <th>Berantakan</th>
+      <td>141.8693</td>
+      <td>128.3847</td>
+      <td>116.7275</td>
+      <td>5.9839</td>
+      <td>0.0379</td>
+      <td>0.7687</td>
+      <td>6.0778</td>
+      <td>0.6616</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/6db937f3c1496390609bf639778942af3058567d1db37507edacc46670d9e745.png" src="_images/6db937f3c1496390609bf639778942af3058567d1db37507edacc46670d9e745.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="preprocessing-dan-ekstraksi-fitur">
+<h2>3. Preprocessing dan Ekstraksi Fitur<a class="headerlink" href="#preprocessing-dan-ekstraksi-fitur" title="Permalink to this heading">#</a></h2>
+<section id="pengolahan-awal-citra">
+<h3>3.1 Pengolahan awal citra<a class="headerlink" href="#pengolahan-awal-citra" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Citra dibaca dengan Pillow (<code class="docutils literal notranslate"><span class="pre">Image.open</span></code>) dan dikonversi ke RGB. Kode menolak lebar kurang dari 2 piksel atau luas lebih dari 20 megapiksel.</p></li>
+<li><p>Mean dan standar deviasi RGB dihitung dari citra ukuran asli.</p></li>
+<li><p>Citra di-resize menjadi 256 × 256 piksel dengan interpolasi bilinear untuk ekstraksi GLCM, warna/spasial dan HOG.</p></li>
+<li><p>Citra grayscale dihitung dengan rumus <span class="math notranslate nohighlight">\(I = 0.299R + 0.587G + 0.114B\)</span>; untuk GLCM, intensitas dikuantisasi menjadi 16 tingkat keabuan.</p></li>
+<li><p>Hasil ekstraksi disimpan ke CSV sebagai 24 fitur per citra, dengan empat angka desimal.</p></li>
+</ol>
+</section>
+<section id="ekstraksi-24-fitur">
+<h3>3.2 Ekstraksi 24 fitur<a class="headerlink" href="#ekstraksi-24-fitur" title="Permalink to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kelompok</p></th>
+<th class="head"><p>Fitur</p></th>
+<th class="head text-right"><p>Jumlah</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RGB</p></td>
+<td><p>Mean R, G, B dan Std R, G, B</p></td>
+<td class="text-right"><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>GLCM</p></td>
+<td><p>Contrast, Energy, Correlation, Entropy, Homogeneity</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>Warna/spasial</p></td>
+<td><p>Mean Saturation, Colorfulness, Orientation Entropy, Center Edge Ratio, Spatial Grid Std</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOG</p></td>
+<td><p>Histogram orientasi gradien Sobel, bin 1–8</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p></p></td>
+<td class="text-right"><p><strong>24</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Skewness RGB juga dihitung pada ekstraktor, tetapi tidak termasuk dalam 24 fitur input KNN.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">([</span><span class="s1">'RGB'</span><span class="p">,</span> <span class="s1">'GLCM'</span><span class="p">,</span> <span class="s1">'Warna/spasial'</span><span class="p">,</span> <span class="s1">'HOG'</span><span class="p">],</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">10</span><span class="p">),</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Jumlah fitur'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Komposisi 24 fitur citra'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/7da6a78b8aee80dde0681d73a6747bf3c4125c491d065002b6cd7f237374434f.png" src="_images/7da6a78b8aee80dde0681d73a6747bf3c4125c491d065002b6cd7f237374434f.png" />
+</div>
+</div>
+</section>
+<section id="penjelasan-fitur">
+<h3>3.3 Penjelasan fitur<a class="headerlink" href="#penjelasan-fitur" title="Permalink to this heading">#</a></h3>
+<p><strong>RGB (Red, Green, Blue).</strong> Mean menunjukkan rata-rata intensitas setiap kanal, sedangkan standard deviation mengukur variasi intensitasnya. Keduanya dapat menggambarkan karakteristik warna dan pencahayaan citra.</p>
+<p><strong>GLCM (Gray Level Co-occurrence Matrix).</strong> Matriks menghitung pasangan piksel pada jarak 5 piksel dengan empat arah (0°, 45°, 90°, 135°). Matriks setiap arah dibuat simetris dan dinormalisasi sebelum dirata-ratakan. Jika <span class="math notranslate nohighlight">\(P(i,j)\)</span> adalah probabilitas pasangan intensitas, fitur yang dihitung adalah:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fitur</p></th>
+<th class="head"><p>Rumus / arti</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Contrast</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sum_{i,j}(i-j)^2P(i,j)\)</span>; perbedaan intensitas</p></td>
+</tr>
+<tr class="row-odd"><td><p>Energy</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sum_{i,j}P(i,j)^2\)</span>; konsentrasi distribusi</p></td>
+</tr>
+<tr class="row-even"><td><p>Correlation</p></td>
+<td><p>Korelasi intensitas piksel yang berpasangan</p></td>
+</tr>
+<tr class="row-odd"><td><p>Entropy</p></td>
+<td><p><span class="math notranslate nohighlight">\(-\sum_{P(i,j)&gt;0}P(i,j)\log_2P(i,j)\)</span>; ketidakaturan tekstur</p></td>
+</tr>
+<tr class="row-even"><td><p>Homogeneity</p></td>
+<td><p>$\sum_{i,j}P(i,j)/(1+</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Warna dan spasial.</strong> Mean Saturation dan Colorfulness menggambarkan kejenuhan serta keragaman warna. Orientation Entropy mengukur variasi arah tepi. Center Edge Ratio membandingkan rata-rata kekuatan tepi di tengah dengan keseluruhan citra. Spatial Grid Std menghitung variasi rata-rata intensitas pada grid 4 × 4.</p>
+<p><strong>HOG (Histogram of Oriented Gradients).</strong> Implementasi proyek memakai gradien Sobel dan histogram global delapan bin yang dibobot magnitudo gradien, lalu dinormalisasi. Histogram menggambarkan distribusi arah tepi alas kaki. Ini bukan HOG berbasis blok standar.</p>
+</section>
+<section id="pembersihan-dan-standardisasi">
+<h3>3.4 Pembersihan dan standardisasi<a class="headerlink" href="#pembersihan-dan-standardisasi" title="Permalink to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">read_data()</span></code> memvalidasi label dan nilai fitur hingga memastikan tidak ada nilai non-finite. Vektor fitur identik dengan label sama dibuang; jika label berbeda, kode menghentikan proses. Pada CSV terbaru tidak ada duplikat vektor yang dibuang.</p>
+<p>StandardScaler mengubah skala setiap fitur menggunakan rata-rata dan standar deviasi data latih:</p>
+<div class="math notranslate nohighlight">
+\[z = \frac{x-\mu_{train}}{\sigma_{train}}\]</div>
+<p>Standardisasi penting karena KNN berbasis jarak: fitur dengan rentang besar dapat mendominasi jika tidak disetarakan. Scaler berada dalam pipeline sehingga hanya dipelajari dari data latih masing-masing fold.</p>
+</section>
+</section>
+<section id="modeling">
+<h2>4. Modeling<a class="headerlink" href="#modeling" title="Permalink to this heading">#</a></h2>
+<section id="mesin-klasifikasi-k-nearest-neighbor-knn">
+<h3>4.1 Mesin klasifikasi: K-Nearest Neighbor (KNN)<a class="headerlink" href="#mesin-klasifikasi-k-nearest-neighbor-knn" title="Permalink to this heading">#</a></h3>
+<p>KNN merupakan algoritma supervised learning yang menentukan kelas sebuah sampel berdasarkan label dari K sampel latih terdekat. Algoritma ini tidak membangun pohon atau jaringan saraf; model menyimpan representasi data latih dan menghitung jarak ketika melakukan prediksi. KNN sesuai dengan rancangan proyek karena menggunakan vektor fitur numerik dan dapat menampilkan tetangga terdekat untuk menjelaskan prediksi.</p>
+</section>
+<section id="konfigurasi-mesin">
+<h3>4.2 Konfigurasi mesin<a class="headerlink" href="#konfigurasi-mesin" title="Permalink to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Konfigurasi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Algoritma</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KNeighborsClassifier</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Input utama</p></td>
+<td><p>24 fitur yang telah distandardisasi</p></td>
+</tr>
+<tr class="row-even"><td><p>Output</p></td>
+<td><p>Rapi / Berantakan</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kandidat K otomatis</p></td>
+<td><p>1, 3, 5, 7, 9, 11</p></td>
+</tr>
+<tr class="row-even"><td><p>K model aplikasi (JSON)</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Metrik jarak</p></td>
+<td><p>Euclidean</p></td>
+</tr>
+<tr class="row-even"><td><p>Bobot voting</p></td>
+<td><p>Uniform</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pemilihan K</p></td>
+<td><p>GridSearchCV dengan macro F1-score</p></td>
+</tr>
+<tr class="row-even"><td><p>Random seed pembagian</p></td>
+<td><p>42</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>K dapat diubah secara manual pada aplikasi. K=1 pada hasil pencarian otomatis berarti prediksi model aplikasi mengikuti kelas dari satu tetangga terdekat; bukan berarti seluruh fold evaluasi selalu menggunakan K=1.</p>
+</section>
+<section id="cara-kerja-knn">
+<h3>4.3 Cara kerja KNN<a class="headerlink" href="#cara-kerja-knn" title="Permalink to this heading">#</a></h3>
+<p>Setelah standardisasi, jarak antara fitur citra baru <span class="math notranslate nohighlight">\(x\)</span> dan fitur citra latih <span class="math notranslate nohighlight">\(y\)</span> dihitung dengan Euclidean distance:</p>
+<div class="math notranslate nohighlight">
+\[d(x,y) = \sqrt{\sum_{i=1}^{24}(x_i-y_i)^2}\]</div>
+<p>Jarak diurutkan dari yang terkecil. Sebanyak K tetangga dipilih, kemudian kelas ditentukan dengan voting seragam. Jika K=1, kelas tetangga terdekat menjadi hasil prediksi.</p>
+<p>Potongan konfigurasi asli dari <code class="docutils literal notranslate"><span class="pre">model_knn.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pipeline</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Pipeline</span><span class="p">([</span>
+        <span class="p">(</span><span class="s1">'scaler'</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">()),</span>
+        <span class="p">(</span><span class="s1">'knn'</span><span class="p">,</span> <span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="n">k</span><span class="p">,</span>
+                                     <span class="n">metric</span><span class="o">=</span><span class="s1">'euclidean'</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="s1">'uniform'</span><span class="p">))</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="pelatihan-dan-pengujian">
+<h3>4.4 Pelatihan dan pengujian<a class="headerlink" href="#pelatihan-dan-pengujian" title="Permalink to this heading">#</a></h3>
+<p>Proyek menggunakan <strong>Nested Stratified Cross-Validation 5 × 3</strong>, bukan satu pembagian train-test tetap.</p>
+<ul class="simple">
+<li><p>Outer CV: 5 fold, setiap fold menggunakan 164 data latih dan 41 data uji. Seluruh 205 citra memperoleh satu prediksi out-of-fold.</p></li>
+<li><p>Inner CV: 3 fold pada bagian latih untuk memilih K terbaik berdasarkan macro F1-score menggunakan GridSearchCV.</p></li>
+<li><p>Stratifikasi menjaga proporsi kelas. StandardScaler di-fit dalam pipeline setiap kali model dilatih.</p></li>
+<li><p>Setelah evaluasi, model aplikasi dilatih pada seluruh 205 sampel dengan K hasil pencarian ulang (K=1 menurut JSON).</p></li>
+</ul>
+<p>Dua skenario menggunakan algoritma yang sama: 6 fitur RGB sebagai pembanding, dan 24 fitur RGB + GLCM + warna/spasial + HOG sebagai model utama.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="mi">4</span><span class="o">-</span><span class="n">i</span><span class="p">),</span> <span class="mf">.95</span><span class="p">,</span> <span class="mf">.85</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'tab:orange'</span> <span class="k">if</span> <span class="n">i</span><span class="o">==</span><span class="n">j</span> <span class="k">else</span> <span class="s1">'tab:blue'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.8</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mf">.475</span><span class="p">,</span> <span class="mi">4</span><span class="o">-</span><span class="n">i</span><span class="o">+</span><span class="mf">.425</span><span class="p">,</span> <span class="s1">'Uji 41'</span> <span class="k">if</span> <span class="n">i</span><span class="o">==</span><span class="n">j</span> <span class="k">else</span> <span class="s1">'Latih'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'white'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="n">xticks</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">+</span><span class="mf">.475</span><span class="p">,</span> <span class="n">xticklabels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">'Bagian </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">)],</span> <span class="n">yticks</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">+</span><span class="mf">.425</span><span class="p">,</span> <span class="n">yticklabels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s1">'Fold </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)],</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Skema outer 5-fold cross-validation'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">spine</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="o">.</span><span class="n">values</span><span class="p">():</span> <span class="n">spine</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a07e7f321596ac19ff333db45239e5122aa5efea82d8914ad044410a0fd01af8.png" src="_images/a07e7f321596ac19ff333db45239e5122aa5efea82d8914ad044410a0fd01af8.png" />
+</div>
+</div>
+</section>
+<section id="implementasi-pada-website">
+<h3>4.5 Implementasi pada website<a class="headerlink" href="#implementasi-pada-website" title="Permalink to this heading">#</a></h3>
+<p>Aplikasi FastAPI (<code class="docutils literal notranslate"><span class="pre">app.py</span></code>) menyediakan prediksi unggahan gambar serta prediksi hasil kamera. Ekstraktor mengubah gambar menjadi 24 fitur, lalu pipeline KNN menghasilkan kelas dan informasi jarak tetangga.</p>
+<p>Pada mode kamera, <code class="docutils literal notranslate"><span class="pre">motion_detector.py</span></code> memakai background subtraction MOG2, operasi morfologi dan kontur pada ROI untuk memantau gerakan. <code class="docutils literal notranslate"><span class="pre">camera_worker.py</span></code> mengatur alur berikut:</p>
+<p><strong>Pemantauan → Gerakan terdeteksi → Menunggu stabil 3 detik → Pengambilan gambar ROI alas kaki → Ekstraksi fitur → KNN → Hasil → Cooldown 5 detik.</strong></p>
+<p>Pemantauan default berjalan pada 320 × 240 piksel dengan 4 FPS. Hitung mundur diulang apabila gerakan muncul kembali. Pemeriksaan manusia HOG/SVM tersedia secara opsional, tetapi default nonaktif; deteksi gerakan tidak sama dengan identifikasi manusia. KNN tetap satu-satunya algoritma klasifikasi kerapian alas kaki. Akurasi modul kamera tidak dilaporkan secara terpisah.</p>
+</section>
+</section>
+<section id="evaluasi">
+<h2>5. Evaluasi<a class="headerlink" href="#evaluasi" title="Permalink to this heading">#</a></h2>
+<p>Evaluasi berikut diambil dari <code class="docutils literal notranslate"><span class="pre">hasil_evaluasi.json</span></code>. Accuracy adalah proporsi prediksi benar. Precision menunjukkan ketepatan prediksi suatu kelas, recall menunjukkan kemampuan menemukan sampel kelas tersebut, dan F1-score merupakan rata-rata harmonik precision dan recall. Precision, recall dan F1 dihitung secara macro (rata-rata antar kelas) pada masing-masing fold.</p>
+<section id="perbandingan-skenario-ekstraksi-fitur">
+<h3>5.1 Perbandingan skenario ekstraksi fitur<a class="headerlink" href="#perbandingan-skenario-ekstraksi-fitur" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Data evaluasi asli dari hasil_evaluasi.json.</span>
+<span class="n">hasil</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'RGB'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'metrics'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'accuracy'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">70.24</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">7.93</span><span class="p">},</span> <span class="s1">'precision'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">70.49</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">8.15</span><span class="p">},</span> <span class="s1">'recall'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">70.19</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">7.87</span><span class="p">},</span> <span class="s1">'f1'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">70.15</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">7.89</span><span class="p">}},</span> <span class="s1">'fold_k'</span><span class="p">:</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s1">'confusion_matrix'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">68</span><span class="p">,</span> <span class="mi">33</span><span class="p">],</span> <span class="p">[</span><span class="mi">28</span><span class="p">,</span> <span class="mi">76</span><span class="p">]],</span> <span class="s1">'labels'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Rapi'</span><span class="p">,</span> <span class="s1">'Berantakan'</span><span class="p">]},</span> <span class="s1">'RGB_GLCM_24'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'metrics'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'accuracy'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">76.1</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">3.58</span><span class="p">},</span> <span class="s1">'precision'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">76.56</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">3.78</span><span class="p">},</span> <span class="s1">'recall'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">76.05</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">3.49</span><span class="p">},</span> <span class="s1">'f1'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="mf">75.98</span><span class="p">,</span> <span class="s1">'sd'</span><span class="p">:</span> <span class="mf">3.55</span><span class="p">}},</span> <span class="s1">'fold_k'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s1">'confusion_matrix'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">26</span><span class="p">],</span> <span class="p">[</span><span class="mi">23</span><span class="p">,</span> <span class="mi">81</span><span class="p">]],</span> <span class="s1">'labels'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Rapi'</span><span class="p">,</span> <span class="s1">'Berantakan'</span><span class="p">],</span> <span class="s1">'k'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'total_csv'</span><span class="p">:</span> <span class="mi">205</span><span class="p">,</span> <span class="s1">'total_used'</span><span class="p">:</span> <span class="mi">205</span><span class="p">,</span> <span class="s1">'duplicates_removed'</span><span class="p">:</span> <span class="p">[],</span> <span class="s1">'distribution'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Rapi'</span><span class="p">:</span> <span class="mi">101</span><span class="p">,</span> <span class="s1">'Berantakan'</span><span class="p">:</span> <span class="mi">104</span><span class="p">},</span> <span class="s1">'majority_baseline'</span><span class="p">:</span> <span class="mf">50.73</span><span class="p">,</span> <span class="s1">'seed'</span><span class="p">:</span> <span class="mi">42</span><span class="p">}}</span>
+<span class="n">skenario</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'RGB (6 fitur)'</span><span class="p">,</span> <span class="s1">'Gabungan (24 fitur)'</span><span class="p">]</span>
+<span class="n">metrik</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'accuracy'</span><span class="p">,</span><span class="s1">'precision'</span><span class="p">,</span><span class="s1">'recall'</span><span class="p">,</span><span class="s1">'f1'</span><span class="p">]</span>
+<span class="n">nama_metrik</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Accuracy'</span><span class="p">,</span><span class="s1">'Macro Precision'</span><span class="p">,</span><span class="s1">'Macro Recall'</span><span class="p">,</span><span class="s1">'Macro F1'</span><span class="p">]</span>
+<span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'RGB'</span><span class="p">,</span><span class="s1">'RGB_GLCM_24'</span><span class="p">]</span>
+<span class="n">mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">hasil</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'metrics'</span><span class="p">][</span><span class="n">m</span><span class="p">][</span><span class="s1">'mean'</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metrik</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])</span>
+<span class="n">sd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">hasil</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'metrics'</span><span class="p">][</span><span class="n">m</span><span class="p">][</span><span class="s1">'sd'</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metrik</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])</span>
+<span class="n">tabel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">s</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ± </span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span><span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">mean</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">sd</span><span class="p">[</span><span class="n">i</span><span class="p">])]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">skenario</span><span class="p">)},</span> <span class="n">index</span><span class="o">=</span><span class="n">nama_metrik</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">tabel</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">skenario</span><span class="p">):</span>
+    <span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="mf">.5</span><span class="p">)</span><span class="o">*</span><span class="mf">.34</span><span class="p">,</span> <span class="n">mean</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mf">.34</span><span class="p">,</span> <span class="n">yerr</span><span class="o">=</span><span class="n">sd</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">capsize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'</span><span class="si">%.2f</span><span class="s1">'</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xticks</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">xticklabels</span><span class="o">=</span><span class="n">nama_metrik</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Persentase (%)'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Perbandingan hasil evaluasi KNN'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'lower right'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>RGB (6 fitur)</th>
+      <th>Gabungan (24 fitur)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Accuracy</th>
+      <td>70.24 ± 7.93</td>
+      <td>76.10 ± 3.58</td>
+    </tr>
+    <tr>
+      <th>Macro Precision</th>
+      <td>70.49 ± 8.15</td>
+      <td>76.56 ± 3.78</td>
+    </tr>
+    <tr>
+      <th>Macro Recall</th>
+      <td>70.19 ± 7.87</td>
+      <td>76.05 ± 3.49</td>
+    </tr>
+    <tr>
+      <th>Macro F1</th>
+      <td>70.15 ± 7.89</td>
+      <td>75.98 ± 3.55</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/bd98e195a608f25542a504d379958ce06e32835144cb8912ca7c15b651dda0fb.png" src="_images/bd98e195a608f25542a504d379958ce06e32835144cb8912ca7c15b651dda0fb.png" />
+</div>
+</div>
+<p>Model 24 fitur mencapai <strong>akurasi 76,10% ± 3,58 poin persentase</strong>, meningkat 5,86 poin persentase dari RGB saja (70,24%). Macro F1 meningkat dari 70,15% menjadi 75,98%. Simpangan baku akurasi antar-fold turun dari 7,93 menjadi 3,58 poin. Baseline kelas mayoritas adalah 50,73%.</p>
+<p>Perbaikan ini menunjukkan manfaat gabungan fitur pada dataset dan protokol evaluasi yang digunakan; tidak membuktikan kontribusi masing-masing kelompok fitur secara terpisah. Angka ± adalah standar deviasi populasi skor fold (<code class="docutils literal notranslate"><span class="pre">ddof=0</span></code>), bukan interval kepercayaan.</p>
+</section>
+<section id="confusion-matrix">
+<h3>5.2 Confusion matrix<a class="headerlink" href="#confusion-matrix" title="Permalink to this heading">#</a></h3>
+<p>Baris menunjukkan label aktual dan kolom menunjukkan prediksi. Matriks berasal langsung dari JSON dan mencakup prediksi out-of-fold untuk seluruh 205 citra.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">judul</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">skenario</span><span class="p">):</span>
+    <span class="n">cm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">hasil</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'confusion_matrix'</span><span class="p">])</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.7</span><span class="p">,</span><span class="mf">3.8</span><span class="p">))</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">cm</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'Blues'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">104</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="nb">str</span><span class="p">(</span><span class="n">cm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]),</span><span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span><span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">'white'</span> <span class="k">if</span> <span class="n">cm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">52</span> <span class="k">else</span> <span class="s1">'black'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">yticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">xticklabels</span><span class="o">=</span><span class="n">kelas</span><span class="p">,</span> <span class="n">yticklabels</span><span class="o">=</span><span class="n">kelas</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Prediksi'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Aktual'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Confusion matrix: </span><span class="si">{</span><span class="n">judul</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">.8</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/c40d2c44c0911a00a4cef961e80d7cc1375e08dc88442cbae6a35386aca8e9a1.png" src="_images/c40d2c44c0911a00a4cef961e80d7cc1375e08dc88442cbae6a35386aca8e9a1.png" />
+<img alt="_images/8d36f1f6945d79dc56db51482162ecb9d3e6ada07dcb46c0d88d02ddc7d1c6a8.png" src="_images/8d36f1f6945d79dc56db51482162ecb9d3e6ada07dcb46c0d88d02ddc7d1c6a8.png" />
+</div>
+</div>
+<p>Model utama mengklasifikasikan 75 dari 101 citra Rapi dengan benar, sedangkan 26 citra Rapi diprediksi Berantakan. Untuk kelas Berantakan, 81 dari 104 citra diprediksi benar dan 23 diprediksi Rapi. Total prediksi benar adalah 156 dari 205 dan kesalahan sebanyak 49. Pada skenario RGB saja, terdapat 144 prediksi benar dan 61 salah.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">hasil</span><span class="p">[</span><span class="s1">'RGB_GLCM_24'</span><span class="p">][</span><span class="s1">'confusion_matrix'</span><span class="p">])</span>
+<span class="n">tp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">cm</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">tp</span> <span class="o">/</span> <span class="n">cm</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">tp</span> <span class="o">/</span> <span class="n">cm</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">p</span><span class="o">*</span><span class="n">r</span><span class="o">/</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="n">r</span><span class="p">)</span>
+<span class="n">detail</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Precision (%)'</span><span class="p">:</span><span class="n">p</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span><span class="s1">'Recall (%)'</span><span class="p">:</span><span class="n">r</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span><span class="s1">'F1-score (%)'</span><span class="p">:</span><span class="n">f1</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span><span class="s1">'Support'</span><span class="p">:</span><span class="n">cm</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)},</span> <span class="n">index</span><span class="o">=</span><span class="n">kelas</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">detail</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Prediksi benar: </span><span class="si">{</span><span class="n">tp</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s1"> dari </span><span class="si">{</span><span class="n">cm</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s1"> citra (</span><span class="si">{</span><span class="n">tp</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="n">cm</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">%)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Precision (%)</th>
+      <th>Recall (%)</th>
+      <th>F1-score (%)</th>
+      <th>Support</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Rapi</th>
+      <td>76.53</td>
+      <td>74.26</td>
+      <td>75.38</td>
+      <td>101</td>
+    </tr>
+    <tr>
+      <th>Berantakan</th>
+      <td>75.70</td>
+      <td>77.88</td>
+      <td>76.78</td>
+      <td>104</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Prediksi benar: 156 dari 205 citra (76.10%)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Tabel per kelas di atas dihitung dari confusion matrix gabungan, bukan rata-rata skor antar-fold; karena itu macro metric-nya dapat sedikit berbeda dari tabel evaluasi sebelumnya.</p>
+</section>
+<section id="pemilihan-k-pada-setiap-outer-fold">
+<h3>5.3 Pemilihan K pada setiap outer fold<a class="headerlink" href="#pemilihan-k-pada-setiap-outer-fold" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabel_k</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Fold'</span><span class="p">:</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">),</span> <span class="s1">'RGB (6 fitur)'</span><span class="p">:</span><span class="n">hasil</span><span class="p">[</span><span class="s1">'RGB'</span><span class="p">][</span><span class="s1">'fold_k'</span><span class="p">],</span> <span class="s1">'Gabungan (24 fitur)'</span><span class="p">:</span><span class="n">hasil</span><span class="p">[</span><span class="s1">'RGB_GLCM_24'</span><span class="p">][</span><span class="s1">'fold_k'</span><span class="p">]})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">tabel_k</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mf">3.4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">skenario</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tabel_k</span><span class="p">[</span><span class="s1">'Fold'</span><span class="p">],</span> <span class="n">tabel_k</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xticks</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">),</span> <span class="n">yticks</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">11</span><span class="p">],</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Outer fold'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'K terpilih'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Hasil pemilihan K pada inner CV'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Fold</th>
+      <th>RGB (6 fitur)</th>
+      <th>Gabungan (24 fitur)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>11</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>5</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/bcd5a5d4fc6683217603c12d31fdabc5870b1622904e5cca414d326dad1baf01.png" src="_images/bcd5a5d4fc6683217603c12d31fdabc5870b1622904e5cca414d326dad1baf01.png" />
+</div>
+</div>
+<p>Pada skenario 24 fitur, K=1 terpilih pada empat fold, dan K=3 pada satu fold. K kecil sensitif terhadap sampel latih terdekat, sehingga generalisasi pada foto dari sesi baru perlu diperiksa lebih lanjut.</p>
+</section>
+</section>
+<section id="kesimpulan">
+<h2>6. Kesimpulan<a class="headerlink" href="#kesimpulan" title="Permalink to this heading">#</a></h2>
+<p>Sistem klasifikasi kerapian alas kaki menggunakan K-Nearest Neighbor dengan Euclidean distance, StandardScaler dan 24 fitur gabungan RGB, GLCM, warna/spasial serta HOG. Dataset terbaru berisi 205 citra (101 Rapi dan 104 Berantakan). Berdasarkan nested stratified cross-validation, model gabungan mencapai akurasi 76,10%, macro precision 76,56%, macro recall 76,05% dan macro F1-score 75,98%. Hasil tersebut lebih tinggi dibandingkan penggunaan enam fitur RGB saja.</p>
+<p>Aplikasi mendukung prediksi gambar dan pemantauan berbasis gerakan dengan jeda stabil tiga detik. Meski demikian, masih terdapat 49 kesalahan prediksi out-of-fold. Pengujian pada citra baru dari sesi, pencahayaan, dan sudut kamera berbeda diperlukan untuk menilai generalisasi. Pembagian berdasarkan kelompok sesi pemotretan belum dilakukan. Evaluasi ini tidak mengukur kecepatan atau akurasi deteksi gerakan.</p>
+<section id="sumber-data-dan-implementasi">
+<h3>Sumber data dan implementasi<a class="headerlink" href="#sumber-data-dan-implementasi" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset_24_fitur_sepatu.csv</span></code> — jumlah sampel, distribusi, pemeriksaan kualitas dan statistik fitur.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ekstraksi_fitur_rgb_glcm.py</span></code> — preprocessing dan ekstraksi 24 fitur.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model_knn.py</span></code> dan <code class="docutils literal notranslate"><span class="pre">hasil_evaluasi.json</span></code> — konfigurasi model dan hasil evaluasi.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">app.py</span></code>, <code class="docutils literal notranslate"><span class="pre">motion_detector.py</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_worker.py</span></code>, <code class="docutils literal notranslate"><span class="pre">README.md</span></code> — implementasi aplikasi.</p></li>
+</ul>
+<p>Notebook ini merupakan laporan statis; grafik ditampilkan dari statistik CSV dan hasil evaluasi tersimpan. Tidak dilakukan pelatihan ulang, ekstraksi foto ulang, atau pengujian perangkat kamera.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="laporan_klasifikasi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Laporan Klasifikasi Tutupan Lahan Jawa Timur</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Klasifikasi_Suara_Knalpot_Revisi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Klasifikasi Suara Knalpot Brong dan Standar</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#k-nearest-neighbor-knn-dengan-ekstraksi-24-fitur-citra">K-Nearest Neighbor (KNN) dengan Ekstraksi 24 Fitur Citra</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#business-understanding">1. Business Understanding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang">1.1 Latar belakang</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#permasalahan">1.2 Permasalahan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-dan-manfaat">1.3 Tujuan dan manfaat</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-understanding">2. Data Understanding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eksplorasi-karakteristik-fitur">2.1 Eksplorasi karakteristik fitur</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocessing-dan-ekstraksi-fitur">3. Preprocessing dan Ekstraksi Fitur</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pengolahan-awal-citra">3.1 Pengolahan awal citra</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekstraksi-24-fitur">3.2 Ekstraksi 24 fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-fitur">3.3 Penjelasan fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pembersihan-dan-standardisasi">3.4 Pembersihan dan standardisasi</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modeling">4. Modeling</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesin-klasifikasi-k-nearest-neighbor-knn">4.1 Mesin klasifikasi: K-Nearest Neighbor (KNN)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#konfigurasi-mesin">4.2 Konfigurasi mesin</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-kerja-knn">4.3 Cara kerja KNN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pelatihan-dan-pengujian">4.4 Pelatihan dan pengujian</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-pada-website">4.5 Implementasi pada website</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi">5. Evaluasi</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-skenario-ekstraksi-fitur">5.1 Perbandingan skenario ekstraksi fitur</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confusion-matrix">5.2 Confusion matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pemilihan-k-pada-setiap-outer-fold">5.3 Pemilihan K pada setiap outer fold</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan">6. Kesimpulan</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sumber-data-dan-implementasi">Sumber data dan implementasi</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Kelompok 1 - Teknik Informatika UTM
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

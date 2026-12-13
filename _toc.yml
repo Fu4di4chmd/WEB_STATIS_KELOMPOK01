@@ -1,0 +1,6 @@
+﻿format: jb-book
+root: intro
+chapters:
+  - file: laporan_klasifikasi
+  - file: Klasifikasi_Kerapian_Alas_Kaki_KNN
+  - file: Klasifikasi_Suara_Knalpot_Revisi
